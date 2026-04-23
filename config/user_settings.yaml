@@ -1,0 +1,98 @@
+# Star Search 用户设置
+# 此文件定义用户的默认配置
+
+# 默认模块配置
+defaults:
+  search_strategy: "general"         # 默认搜索策略
+  credibility_evaluator: "default"   # 默认可信度评估器
+
+# 搜索引擎配置
+search_engine:
+  # === Phase 1 新增：多引擎融合配置 ===
+  enable_fusion: true                # 是否启用多引擎融合模式
+
+  primary_engine: "duckduckgo"       # 主引擎: duckduckgo / google / bing
+  fallback_engines:                  # 备选引擎列表（按顺序回退）
+    - "google"
+    - "bing"
+
+  min_results_before_fallback: 3     # 主引擎结果少于该值时触发回退
+
+  # === 基础配置 ===
+  default: "duckduckgo"              # 默认搜索引擎（单引擎模式）
+  max_results: 10                    # 最大搜索结果数
+  timeout_seconds: 30                # 请求超时时间
+  retries: 3                         # 重试次数
+
+  # 代理设置（解决网络访问问题）
+  # 支持格式: http://IP:端口 或 socks5://IP:端口
+  proxy: "http://127.0.0.1:10809"
+
+  # DuckDuckGo 设置（免费，无需 API Key）
+  duckduckgo:
+    region: "wt-wt"                  # 地区: wt-wt(全球) / cn-zh(中国) / us-en(美国)
+    safesearch: "moderate"           # 安全搜索: on / moderate / off
+
+  # Google Serper 设置（第三方 API，免费额度较大）
+  # 免费注册: https://serper.dev
+  # 推荐：免费额度 2500 次/月，适合高频使用
+  google_serper:
+    api_key: ""                      # Serper API Key（也可设置环境变量 WEB_SEARCH_API_KEY）
+
+  # Google Custom Search 设置（官方 API，稳定可靠）
+  # 官方文档: https://developers.google.com/custom-search/v1/overview
+  # 免费额度：每天 100 次搜索
+  # 配置步骤：
+  #   1. 创建 API Key: https://console.cloud.google.com/apis/credentials
+  #   2. 创建 Custom Search Engine: https://programmablesearchengine.google.com/controlpanel/all
+  #   3. 选择「搜索整个网络」以获取全网搜索能力
+  google_custom:
+    api_key: ""                      # Google API Key（也可设置环境变量 GOOGLE_API_KEY）
+    cse_id: ""                       # Custom Search Engine ID（也可设置环境变量 GOOGLE_CSE_ID）
+
+  # Google 引擎别名映射（用于路由配置）
+  # 默认使用 Serper API（免费额度更大）
+  # 如需使用官方 API，可将 google_alias 设为 "google_custom"
+  google_alias: "google_serper"      # 可选值: google_serper / google_custom
+
+  # Bing 搜索设置
+  bing:
+    subscription_key: ""             # Bing Search API Key
+    endpoint: "https://api.bing.microsoft.com/v7.0/search"
+
+# 搜索参数
+search:
+  max_results: 5                     # 最大展示结果数
+  token_budget: 8000                 # 内容提取 Token 预算
+  search_depth: "normal"             # 搜索深度: quick / normal / deep
+  timeout_seconds: 30                # 搜索超时时间
+
+  # 时效性搜索配置
+  timeliness:
+    # 高时效性查询的默认时间范围
+    high_sensitivity_range: "month"      # day / week / month
+    # 中等时效性查询的默认时间范围
+    medium_sensitivity_range: "year"     # month / year
+    # 新闻搜索和普通搜索的结果混合比例
+    news_ratio: 0.6                      # 新闻结果占比 60%
+    # 过期结果过滤阈值（天）
+    freshness_threshold_days: 30         # 超过此天数的结果降权
+
+# 日志设置
+logging:
+  enabled: true                      # 是否记录日志
+  verbose: false                     # 是否详细日志
+  save_to_session: true              # 是否保存到会话文件夹
+
+# 可信度设置
+credibility:
+  min_grade: "C"                     # 最低可信度等级 (A/B/C/D)
+  filter_low_credibility: true       # 是否过滤低可信度结果
+  show_scores_detail: true           # 是否显示评分详情
+
+# 展示设置
+display:
+  show_credibility_labels: true      # 是否显示可信度标签
+  show_search_log: true              # 是否显示搜索日志
+  max_summary_length: 200            # 摘要最大长度
+  date_format: "YYYY-MM-DD"          # 日期格式

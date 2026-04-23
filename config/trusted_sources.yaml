@@ -1,0 +1,114 @@
+# Star Search 可信来源配置
+# 此文件定义可信来源的分层列表
+
+# 最高可信度 (90-100)
+tier_1:
+  - domain: "docs.python.org"
+    name: "Python 官方文档"
+    category: "official"
+    score: 95
+
+  - domain: "developer.mozilla.org"
+    name: "MDN Web Docs"
+    category: "official"
+    score: 92
+
+  - domain: "react.dev"
+    name: "React 官方文档"
+    category: "official"
+    score: 90
+
+  - domain: "github.com"
+    name: "GitHub"
+    category: "platform"
+    score: 88
+
+  - domain: "stackoverflow.com"
+    name: "Stack Overflow"
+    category: "community"
+    score: 85
+
+  - domain: "arxiv.org"
+    name: "arXiv"
+    category: "academic"
+    score: 85
+
+  - domain: "nature.com"
+    name: "Nature"
+    category: "journal"
+    score: 98
+
+  - domain: "reuters.com"
+    name: "路透社"
+    category: "news"
+    score: 95
+
+# 高可信度 (70-89)
+tier_2:
+  - domain: "medium.com"
+    name: "Medium"
+    category: "blog"
+    score: 72
+
+  - domain: "dev.to"
+    name: "DEV Community"
+    category: "community"
+    score: 72
+
+  - domain: "realpython.com"
+    name: "Real Python"
+    category: "tutorial"
+    score: 78
+
+  - domain: "digitalocean.com"
+    name: "DigitalOcean"
+    category: "tutorial"
+    score: 75
+
+  - domain: "huggingface.co"
+    name: "Hugging Face"
+    category: "platform"
+    score: 80
+
+# 中等可信度 (50-69)
+tier_3:
+  - domain: "csdn.net"
+    name: "CSDN"
+    category: "blog"
+    score: 55
+    penalty: -10  # 广告较多
+
+  - domain: "juejin.cn"
+    name: "掘金"
+    category: "community"
+    score: 60
+
+  - domain: "zhihu.com"
+    name: "知乎"
+    category: "community"
+    score: 55
+
+# 排除列表 (0-39)
+exclude:
+  - domain: "*.click"
+    category: "spam"
+    reason: "常见垃圾内容域名"
+    score: 10
+
+  - domain: "*.xyz"
+    category: "spam"
+    reason: "常见垃圾内容域名"
+    score: 10
+
+  - domain: "*.top"
+    category: "low_quality"
+    reason: "常见低质量域名"
+    score: 15
+
+# 用户自定义可信来源（可扩展）
+user_custom:
+  # 示例：添加公司内部文档
+  # - domain: "internal.company.com"
+  #   name: "公司内部文档"
+  #   category: "internal"
+  #   score: 95

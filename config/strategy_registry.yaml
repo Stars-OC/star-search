@@ -1,0 +1,78 @@
+# Star Search 搜索策略注册表
+# 此文件定义所有可用的搜索策略
+
+strategies:
+  # 通用搜索策略
+  - id: "general"
+    name: "通用搜索策略"
+    path: "strategies/general.md"
+    description: "适合大多数场景的通用搜索策略"
+    keywords: []
+    is_default: true
+
+  # 开发搜索策略
+  - id: "dev"
+    name: "开发搜索策略"
+    path: "strategies/dev.md"
+    description: "面向开发者的技术文档搜索策略"
+    keywords:
+      - "代码"
+      - "开发"
+      - "教程"
+      - "API"
+      - "文档"
+      - "框架"
+      - "编程"
+      - "bug"
+      - "报错"
+    priority: 1  # 匹配优先级
+
+  # 学术搜索策略
+  - id: "academic"
+    name: "学术搜索策略"
+    path: "strategies/academic.md"
+    description: "面向学术研究的搜索策略"
+    keywords:
+      - "论文"
+      - "研究"
+      - "学术"
+      - "arxiv"
+      - "文献"
+      - "期刊"
+      - "会议"
+    priority: 2
+
+  # AI搜索策略
+  - id: "ai"
+    name: "AI/机器学习搜索策略"
+    path: "strategies/ai.md"
+    description: "面向 AI 和机器学习领域的搜索策略"
+    keywords:
+      - "AI"
+      - "人工智能"
+      - "机器学习"
+      - "ML"
+      - "深度学习"
+      - "LLM"
+      - "大模型"
+      - "GPT"
+      - "Transformer"
+      - "NLP"
+    priority: 1  # 高优先级
+
+# 策略匹配规则
+matching:
+  # 关键词匹配阈值
+  keyword_threshold: 0.5
+
+  # 意图类型映射
+  intent_mapping:
+    tutorial: "dev"
+    troubleshooting: "dev"
+    reference: "dev"
+    news: "general"
+    comparison: "dev"
+    download: "general"
+
+# 自定义策略目录
+custom_strategy_dir: "strategies/custom/"

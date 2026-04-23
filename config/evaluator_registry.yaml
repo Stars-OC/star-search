@@ -1,0 +1,87 @@
+# Star Search 可信度评估器注册表
+# 此文件定义所有可用的可信度评估器
+
+evaluators:
+  # 默认评估器
+  - id: "default"
+    name: "默认可信度评估器"
+    path: "evaluators/default.md"
+    description: "适用于大多数场景的默认评估器"
+    keywords: []
+    is_default: true
+
+  # 开发评估器
+  - id: "dev"
+    name: "开发可信度评估器"
+    path: "evaluators/dev.md"
+    description: "面向开发者技术内容的评估器"
+    keywords:
+      - "代码"
+      - "开发"
+      - "技术"
+      - "编程"
+      - "框架"
+    applies_to:
+      - "dev"
+      - "coding"
+    priority: 1
+
+  # 学术评估器
+  - id: "academic"
+    name: "学术可信度评估器"
+    path: "evaluators/academic.md"
+    description: "面向学术论文和研究资料的评估器"
+    keywords:
+      - "论文"
+      - "学术"
+      - "研究"
+      - "期刊"
+      - "会议"
+    applies_to:
+      - "academic"
+      - "research"
+      - "ai"  # AI 领域也常用学术标准
+    priority: 2
+
+  # 新闻评估器
+  - id: "news"
+    name: "新闻可信度评估器"
+    path: "evaluators/news.md"
+    description: "面向新闻报道和资讯内容的评估器"
+    keywords:
+      - "新闻"
+      - "报道"
+      - "动态"
+      - "资讯"
+      - "消息"
+    applies_to:
+      - "news"
+      - "media"
+    priority: 1
+
+# 评估器匹配规则
+matching:
+  # 关键词匹配阈值
+  keyword_threshold: 0.5
+
+  # 意图类型映射
+  intent_mapping:
+    tutorial: "dev"
+    troubleshooting: "dev"
+    reference: "dev"
+    news: "news"
+    comparison: "dev"
+    download: "default"
+
+  # 策略关联推荐
+  strategy_pairing:
+    general: "default"
+    dev: "dev"
+    academic: "academic"
+    ai: "academic"
+
+# 协议标准文件
+protocol_path: "evaluators/protocol.md"
+
+# 自定义评估器目录
+custom_evaluator_dir: "evaluators/custom/"

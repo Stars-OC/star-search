@@ -1,0 +1,138 @@
+# Star Search 引擎路由配置
+# Phase 2: 定义各搜索场景的引擎选择规则
+
+# 路由规则配置
+routing_rules:
+  # 新闻场景：优先 Bing 新闻接口
+  news:
+    primary_engine: "bing"
+    fallback_engines:
+      - "google"
+      - "duckduckgo"
+    search_type: "news"
+    time_range_default: "week"
+    description: "新闻场景优先 Bing，时效性重要"
+
+  # 开发场景：优先 Google 技术资料
+  dev:
+    primary_engine: "google"
+    fallback_engines:
+      - "duckduckgo"
+    search_type: "web"
+    description: "开发场景优先 Google，技术资料相关性好"
+
+  # 学术场景：优先 Google 学术结果
+  academic:
+    primary_engine: "google"
+    fallback_engines:
+      - "duckduckgo"
+    search_type: "web"
+    description: "学术场景优先 Google，学术结果更丰富"
+
+  # 通用场景：默认 DuckDuckGo
+  general:
+    primary_engine: "duckduckgo"
+    fallback_engines:
+      - "google"
+    search_type: "web"
+    description: "通用场景默认 DuckDuckGo，免费无门槛"
+
+  # AI/机器学习场景
+  ai:
+    primary_engine: "google"
+    fallback_engines:
+      - "duckduckgo"
+    search_type: "web"
+    description: "AI/ML 场景优先 Google，最新研究更多"
+
+# 意图类型映射（将各种意图别名映射到标准类型）
+intent_mapping:
+  # 新闻相关
+  "新闻": "news"
+  "资讯": "news"
+  "最新": "news"
+  "latest": "news"
+
+  # 开发相关
+  "开发": "dev"
+  "技术": "dev"
+  "教程": "dev"
+  "tutorial": "dev"
+  "troubleshooting": "dev"
+  "reference": "dev"
+
+  # 学术相关
+  "学术": "academic"
+  "论文": "academic"
+  "研究": "academic"
+  "research": "academic"
+
+  # 通用
+  "通用": "general"
+  "default": "general"
+
+# 时间范围配置
+time_range:
+  # 新闻场景默认时效性要求
+  news_default: "week"
+
+  # 各时间范围对应的天数（用于日志和展示）
+  day: 1
+  week: 7
+  month: 30
+  year: 365
+
+# 搜索类型配置
+search_types:
+  web:
+    description: "网页搜索"
+    use_news_api: false
+
+  news:
+    description: "新闻搜索"
+    use_news_api: true
+    engines_with_news_api:
+      - "bing"
+      - "google"
+      - "duckduckgo"
+
+# 引擎能力说明
+engine_capabilities:
+  duckduckgo:
+    supports_news: true
+    supports_time_range: true
+    requires_api_key: false
+
+  # Google Serper API（第三方，默认）
+  google:
+    supports_news: true
+    supports_time_range: true
+    requires_api_key: true
+    api_key_env: "WEB_SEARCH_API_KEY"
+    provider: "serper"
+    free_quota: "2500 次/月"
+
+  # Google Serper API（显式别名）
+  google_serper:
+    supports_news: true
+    supports_time_range: true
+    requires_api_key: true
+    api_key_env: "WEB_SEARCH_API_KEY"
+    provider: "serper"
+    free_quota: "2500 次/月"
+
+  # Google Custom Search API（官方）
+  google_custom:
+    supports_news: false           # 官方 API 无专门新闻接口
+    supports_time_range: true      # 支持 dateRestrict 参数
+    requires_api_key: true
+    api_key_env: "GOOGLE_API_KEY"
+    cse_id_env: "GOOGLE_CSE_ID"    # 需额外配置 Search Engine ID
+    provider: "google_official"
+    free_quota: "100 次/天"
+
+  bing:
+    supports_news: true
+    supports_time_range: true
+    requires_api_key: true
+    api_key_env: "BING_SUBSCRIPTION_KEY"
